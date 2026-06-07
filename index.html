@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories Lovey ko - I Love You</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="canvas-ambient"></canvas>
+
+    <div class="bg-glow-orb orb-1"></div>
+    <div class="bg-glow-orb orb-2"></div>
+
+    <header class="hero-container" id="hero-view">
+        <h1 class="hero-title">Our Memories Lovey ko</h1>
+        <p class="hero-subtitle">I Love You</p>
+        <button class="btn-luxury" id="btn-open">Open Gallery</button>
+    </header>
+
+    <div class="envelope-screen" id="envelope-screen">
+        <div class="envelope-wrapper" id="envelope">
+            <div class="envelope-side-left"></div>
+            <div class="envelope-side-right"></div>
+            <div class="envelope-card">
+                <h3>I Miss You So Much</h3>
+                <p>Click here to unlock our memories.</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="gallery-wrapper" id="gallery-view">
+        <button class="btn-close-gallery" id="btn-close">Return</button>
+        
+        <div class="gallery-header">
+            <h2>Our Memories</h2>
+            <p class="gallery-description">A curated collection of our most cherished moments.</p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+            </div>
+    </main>
+
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-btn lightbox-close" id="box-close" aria-label="Close Lightbox">&times;</button>
+            <button class="lightbox-btn lightbox-prev" id="box-prev" aria-label="Previous Image">&#10229;</button>
+            <button class="lightbox-btn lightbox-next" id="box-next" aria-label="Next Image">&#10230;</button>
+            <img src="" alt="Fullscreen Expanded Frame Portfolio" id="lightbox-img">
+        </div>
+    </div>
+
+<audio id="bg-music" src="image/music.mp3" loop></audio>
+    <button id="btn-music" class="btn-music-player">🎵 Play Music</button>
+
+    <script src="script.js"></script>
+    
+</html>
+</body>
+</html>

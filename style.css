@@ -1,0 +1,561 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM & VARIABLE DEFINITIONS
+   ========================================================================== */
+:root {
+    --primary-glow: #9d4edd;
+    --secondary-glow: #e0aaff;
+    --dark-purple: #10002b;
+    --deep-violet: #240046;
+    --glass-bg: rgba(36, 0, 70, 0.35);
+    --glass-border: rgba(224, 170, 255, 0.18);
+    --text-bright: #f7efff;
+    --text-muted: #c77dff;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Global Elements Reset & Base Rules */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--dark-purple);
+    color: var(--text-bright);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-image: 
+        radial-gradient(circle at 15% 25%, rgba(60, 9, 108, 0.6) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(93, 63, 211, 0.45) 0%, transparent 55%);
+    background-attachment: fixed;
+}
+
+/* Customized Premium Minimal Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--dark-purple);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-glow);
+}
+
+/* ==========================================================================
+   2. BACKGROUND AMBIENT GLOWS & CANVASES
+   ========================================================================== */
+#canvas-ambient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.bg-glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(157, 78, 221, 0.18) 0%, transparent 70%);
+    filter: blur(50px);
+    pointer-events: none;
+    z-index: 0;
+    animation: floatingAmbientGlow 10s infinite alternate ease-in-out;
+}
+.orb-1 { width: 500px; height: 500px; top: -150px; left: -150px; }
+.orb-2 { width: 600px; height: 600px; bottom: -200px; right: -200px; animation-delay: 2.5s; }
+
+@keyframes floatingAmbientGlow {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+    100% { transform: scale(1.12) translate(30px, 40px); opacity: 0.9; }
+}
+
+/* ==========================================================================
+   3. LANDING HERO VIEW
+   ========================================================================== */
+.hero-container {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    text-align: center;
+    padding: 24px;
+    background: radial-gradient(circle, transparent 20%, var(--dark-purple) 90%);
+    transition: transform 1.3s cubic-bezier(0.76, 0, 0.24, 1), opacity 1.3s ease;
+}
+
+.hero-container.hidden {
+    transform: translateY(-100vh);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 25px rgba(224, 170, 255, 0.35);
+    opacity: 0;
+    transform: translateY(35px);
+    animation: heroFadeInEntrance 1.4s forwards 0.4s cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+.hero-subtitle {
+    font-size: clamp(0.85rem, 2.2vw, 1.2rem);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 7px;
+    margin-bottom: 45px;
+    opacity: 0;
+    transform: translateY(25px);
+    animation: heroFadeInEntrance 1.4s forwards 0.7s cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+/* Premium High-End Luxury Button */
+.btn-luxury {
+    position: relative;
+    background: var(--glass-bg);
+    color: var(--text-bright);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    padding: 18px 45px;
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(157, 78, 221, 0.12);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    opacity: 0;
+    animation: heroFadeInEntrance 1.4s forwards 1s cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+.btn-luxury::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(224, 170, 255, 0.35), transparent);
+    transition: 0.7s ease;
+}
+
+.btn-luxury:hover::before {
+    left: 100%;
+}
+
+.btn-luxury:hover {
+    transform: translateY(-4px);
+    border-color: var(--secondary-glow);
+    box-shadow: 0 14px 40px rgba(157, 78, 221, 0.45);
+    letter-spacing: 5px;
+}
+
+@keyframes heroFadeInEntrance {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   4. ROMANTIC ENVELOPE CEREMONY STRUCTURES
+   ========================================================================== */
+.envelope-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 1, 28, 0.97);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.envelope-screen.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    background: #3c096c;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+/* Top Sealing Triangular Flap */
+.envelope-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 115px solid #5a189a;
+    transform-origin: top;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s, z-index 0.1s linear 0.5s;
+    z-index: 3;
+}
+
+/* Interior Letter Attachment */
+.envelope-card {
+    position: absolute;
+    bottom: 12px;
+    left: 15px;
+    width: 290px;
+    height: 190px;
+    background: linear-gradient(135deg, #f3e8ff, #ffffff);
+    border-radius: 8px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    text-align: center;
+    color: var(--dark-purple);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    transition: transform 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.6s;
+}
+
+.envelope-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.envelope-card p {
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+/* Front Base Physical Cuts Paper Simulation overlays */
+.envelope-side-left {
+    position: absolute;
+    inset: 0;
+    width: 0;
+    height: 0;
+    border-left: 160px solid #7b2cbf;
+    border-right: 160px solid transparent;
+    border-bottom: 110px solid #7b2cbf;
+    border-top: 110px solid transparent;
+    border-radius: 0 0 12px 12px;
+    z-index: 4;
+}
+
+.envelope-side-right {
+    position: absolute;
+    inset: 0;
+    width: 0;
+    height: 0;
+    border-right: 160px solid #6a1b9a;
+    border-left: 160px solid transparent;
+    border-bottom: 110px solid #6a1b9a;
+    border-top: 110px solid transparent;
+    border-radius: 0 0 12px 12px;
+    z-index: 4;
+}
+
+/* Active Interactive Execution States */
+.envelope-wrapper.open::before {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-wrapper.open .envelope-card {
+    transform: translateY(-140px) scale(1.05);
+    z-index: 5;
+}
+
+/* ==========================================================================
+   5. PHOTO GALLERY WORKSPACE GRID SYSTEM
+   ========================================================================== */
+.gallery-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+    z-index: 5;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.04);
+    transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.2s;
+    padding: 80px 24px;
+}
+
+.gallery-wrapper.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.gallery-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 65px auto;
+}
+
+.gallery-header h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 400;
+    margin-bottom: 16px;
+    background: linear-gradient(to right, #ffffff, var(--text-muted));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gallery-description {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+}
+
+/* Structural Masonry Columns Generation */
+.gallery-grid {
+    max-width: 1440px;
+    margin: 0 auto;
+    column-count: 4;
+    column-gap: 24px;
+}
+
+/* Component Photo Card Framing Architecture */
+.gallery-item {
+    break-inside: avoid;
+    margin-bottom: 24px;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    cursor: pointer;
+    transform: translateY(50px);
+    opacity: 0;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), 
+                opacity 0.7s ease, 
+                box-shadow 0.4s ease, 
+                border-color 0.4s ease;
+}
+
+.gallery-wrapper.active .gallery-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    filter: grayscale(15%);
+}
+
+/* Ambient Glass Vignette Bottom Shadow Cover */
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(16, 0, 43, 0.75) 0%, transparent 45%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Interactive Card Hovers */
+.gallery-item:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 25px 45px rgba(157, 78, 221, 0.28);
+    border-color: rgba(224, 170, 255, 0.45);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06);
+    filter: grayscale(0%);
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+/* Interface System Master Controls Panel Triggers */
+.btn-music-player {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    background: rgba(36, 0, 70, 0.5);
+    border: 1px solid rgba(224, 170, 255, 0.3);
+    color: #f7efff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 50; /* Para laging nakalutang sa ibabaw ng gallery */
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn-music-player:hover {
+    background: #c77dff;
+    color: #10002b;
+    box-shadow: 0 0 15px #e0aaff;
+    transform: translateY(-3px);
+}
+.btn-close-gallery {
+    position: absolute;
+    top: 35px;
+    right: 35px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-bright);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: 40px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 15;
+}
+
+.btn-close-gallery:hover {
+    background: var(--text-bright);
+    color: var(--dark-purple);
+    box-shadow: 0 0 20px var(--secondary-glow);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   6. LIGHTBOX ARCHITECTURAL MODAL OVERLAY
+   ========================================================================== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 0, 22, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.lightbox.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.lightbox-content {
+    max-width: 85vw;
+    max-height: 82vh;
+    position: relative;
+    transform: scale(0.93);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightbox.active .lightbox-content {
+    transform: scale(1);
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: opacity 0.25s ease-in-out;
+}
+
+/* Interactive Navigation Action Buttons */
+.lightbox-btn {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 1.6rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    user-select: none;
+}
+
+.lightbox-btn:hover {
+    background: rgba(224, 170, 255, 0.18);
+    border-color: var(--secondary-glow);
+    color: var(--secondary-glow);
+    transform: scale(1.06);
+}
+
+.lightbox-close { top: -75px; right: 0; font-size: 2.2rem; border: none; background: transparent; }
+.lightbox-close:hover { background: transparent; color: #ff4a4a; transform: rotate(90deg); }
+.lightbox-prev { left: -90px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: -90px; top: 50%; transform: translateY(-50%); }
+
+/* ==========================================================================
+   7. ADAPTIVE MEDIA BREAKPOINTS CONTROL SYSTEM
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .gallery-grid { column-count: 3; }
+    .lightbox-prev { left: 24px; bottom: 35px; top: auto; transform: none; }
+    .lightbox-next { right: 24px; bottom: 35px; top: auto; transform: none; }
+    .lightbox-close { top: 24px; right: 24px; }
+}
+
+@media (max-width: 768px) {
+    .gallery-grid { column-count: 2; column-gap: 16px; }
+    .gallery-item { margin-bottom: 16px; }
+    .btn-close-gallery { top: 20px; right: 20px; padding: 10px 20px; font-size: 0.75rem; }
+    .gallery-header { margin-bottom: 40px; }
+}
+
+@media (max-width: 480px) {
+    .gallery-grid { column-count: 1; }
+    .lightbox-content { max-width: 92vw; }
+    .lightbox-btn { width: 50px; height: 50px; font-size: 1.3rem; }
+}
